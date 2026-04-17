@@ -24,6 +24,7 @@ import VoucherScreen from '../screens/main/VoucherScreen';
 import ProfileScreen from '../screens/main/ProfileScreen';
 import EditProfileScreen from '../screens/main/EditProfileScreen';
 import AboutScreen from '../screens/main/AboutScreen';
+import PopupScreen from '../screens/main/PopupScreen';
 
 export type RootStackParamList = {
   Splash: undefined;
@@ -50,6 +51,7 @@ export type RootStackParamList = {
   Profile: undefined;
   EditProfile: undefined;
   About: undefined;
+  Popup: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -81,6 +83,7 @@ const AppNavigator = () => {
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="EditProfile" component={EditProfileScreen} />
       <Stack.Screen name="About" component={AboutScreen} />
+      <Stack.Screen name="Popup" component={PopupScreen} />
     </Stack.Navigator>
   );
 };

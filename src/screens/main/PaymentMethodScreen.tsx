@@ -6,13 +6,17 @@ import {
   TouchableOpacity,
   StatusBar,
   ScrollView,
+  TextInput,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const PaymentMethodScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
   const [selected, setSelected] =
     useState('Apple Pay');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const methods = [
     {
@@ -53,8 +57,12 @@ const PaymentMethodScreen = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.icons}>
-          <Text style={styles.icon}>🛒</Text>
-          <Text style={styles.icon}>👩</Text>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>🛒</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>👩</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -150,21 +158,40 @@ const PaymentMethodScreen = ({ navigation }: any) => {
           </View>
         </ScrollView>
 
+        {/* Search */}
+        <View style={styles.searchWrap}>
+          <TextInput
+            placeholder="Find for food or restaurant..."
+            placeholderTextColor="#999"
+            style={styles.searchInput}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          <Text style={styles.searchIcon}>🔍</Text>
+        </View>
+
         {/* Other Option */}
         <Text style={styles.sectionTitle}>
           Other option
         </Text>
 
-        {methods.map(item => (
-          <TouchableOpacity
-            key={item.name}
-            style={styles.methodCard}
-            onPress={() =>
-              setSelected(
-                item.name,
-              )
-            }
-          >
+        {methods
+          .filter(item =>
+            item.name
+              .toLowerCase()
+              .includes(
+                searchQuery.toLowerCase(),
+              ),
+          )
+          .map(item => (
+            <TouchableOpacity
+              key={item.name}
+              style={styles.methodCard}
+              onPress={() => {
+                setSelected(item.name);
+                nav.navigate('Voucher');
+              }}
+            >
             <View>
               <Text
                 style={
@@ -203,20 +230,22 @@ const PaymentMethodScreen = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeBtn}
-          onPress={() =>
-            navigation.navigate(
-              'Voucher',
-            )
-          }
+          onPress={() => nav.navigate('Home')}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.nav}>🛍️</Text>
-        <Text style={styles.nav}>💬</Text>
-        <Text style={styles.nav}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order')}>
+          <Text style={styles.nav}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About')}>
+          <Text style={styles.nav}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+          <Text style={styles.nav}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -356,6 +385,28 @@ const styles = StyleSheet.create({
   balance: {
     color: '#777',
     marginTop: 5,
+  },
+
+  searchWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+    marginHorizontal: 15,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    marginBottom: 20,
+    height: 48,
+  },
+
+  searchInput: {
+    flex: 1,
+    color: '#111',
+    fontSize: 16,
+  },
+
+  searchIcon: {
+    fontSize: 18,
+    marginLeft: 12,
   },
 
   radio: {

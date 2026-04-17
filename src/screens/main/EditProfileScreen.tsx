@@ -8,10 +8,12 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const EditProfileScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
   return (
     <View style={styles.container}>
       <StatusBar
@@ -34,8 +36,12 @@ const EditProfileScreen = ({ navigation }: any) => {
           </Text>
 
           <View style={styles.icons}>
-            <Text style={styles.icon}>🛒</Text>
-            <Text style={styles.icon}>👩</Text>
+            <TouchableOpacity onPress={() => nav.navigate('Favorite')}>
+              <Text style={styles.icon}>🛒</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+              <Text style={styles.icon}>👩</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
@@ -105,8 +111,8 @@ const EditProfileScreen = ({ navigation }: any) => {
           <TouchableOpacity
             style={styles.updateBtn}
             onPress={() =>
-              navigation.navigate(
-                'About',
+              nav.navigate(
+                'Popup',
               )
             }
           >
@@ -126,8 +132,8 @@ const EditProfileScreen = ({ navigation }: any) => {
         <TouchableOpacity
           style={styles.activeBtn}
           onPress={() =>
-            navigation.navigate(
-              'About',
+            nav.navigate(
+              'Home',
             )
           }
         >
@@ -136,9 +142,15 @@ const EditProfileScreen = ({ navigation }: any) => {
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.nav}>🛍️</Text>
-        <Text style={styles.nav}>💬</Text>
-        <Text style={styles.nav}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order')}>
+          <Text style={styles.nav}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About')}>
+          <Text style={styles.nav}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+          <Text style={styles.nav}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

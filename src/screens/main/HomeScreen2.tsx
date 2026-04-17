@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,14 @@ import {
   TextInput,
   StatusBar,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const HomeScreen2 = ({ navigation }: any) => {
+  const nav = useNavigation();
+  const [searchQuery, setSearchQuery] = useState('');
+
   const healthyStores = [
     'Starbucks',
     'Pizza Hut',
@@ -34,8 +38,12 @@ const HomeScreen2 = ({ navigation }: any) => {
           </Text>
 
           <View style={styles.icons}>
-            <Text style={styles.icon}>🛒</Text>
-            <Text style={styles.icon}>👩</Text>
+            <TouchableOpacity onPress={() => nav.navigate('Favorite' as any)}>
+              <Text style={styles.icon}>🛒</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => nav.navigate('Profile' as any)}>
+              <Text style={styles.icon}>👩</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -45,9 +53,14 @@ const HomeScreen2 = ({ navigation }: any) => {
             placeholder="Find for food or restaurant..."
             placeholderTextColor="#999"
             style={styles.searchInput}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
           />
 
-          <TouchableOpacity style={styles.filterBtn}>
+          <TouchableOpacity
+            style={styles.filterBtn}
+            onPress={() => nav.navigate('Profile' as any)}
+          >
             <Text>⚙️</Text>
           </TouchableOpacity>
         </View>
@@ -73,21 +86,27 @@ const HomeScreen2 = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.productGrid}>
-          <View style={styles.productCard}>
+          <TouchableOpacity
+            style={styles.productCard}
+            onPress={() => nav.navigate('ProductDetails' as any)}
+          >
             <Text style={styles.productEmoji}>🥝</Text>
             <Text style={styles.productName}>
               Kiwi Shake II
             </Text>
             <Text style={styles.price}>₱98.00</Text>
-          </View>
+          </TouchableOpacity>
 
-          <View style={styles.productCard}>
+          <TouchableOpacity
+            style={styles.productCard}
+            onPress={() => nav.navigate('ProductDetails' as any)}
+          >
             <Text style={styles.productEmoji}>🍨</Text>
             <Text style={styles.productName}>
               Blueberry Maze
             </Text>
             <Text style={styles.price}>₱98.00</Text>
-          </View>
+          </TouchableOpacity>
         </View>
 
         {/* Healthy */}
@@ -99,6 +118,7 @@ const HomeScreen2 = ({ navigation }: any) => {
           <TouchableOpacity
             key={index}
             style={styles.storeCard}
+            onPress={() => nav.navigate('NearbyMerchant' as any)}
           >
             <Text style={styles.storeIcon}>🏪</Text>
 
@@ -154,20 +174,22 @@ const HomeScreen2 = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeTab}
-          onPress={() =>
-            navigation.navigate(
-              'NearbyMerchant',
-            )
-          }
+          onPress={() => nav.navigate('Home' as any)}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.tab}>🛍️</Text>
-        <Text style={styles.tab}>💬</Text>
-        <Text style={styles.tab}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order' as any)}>
+          <Text style={styles.tab}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About' as any)}>
+          <Text style={styles.tab}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile' as any)}>
+          <Text style={styles.tab}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

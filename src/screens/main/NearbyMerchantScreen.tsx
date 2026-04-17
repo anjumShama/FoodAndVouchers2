@@ -8,12 +8,16 @@ import {
   TextInput,
   StatusBar,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { RootStackParamList } from '../../navigation/AppNavigator';
 
 import Colors from '../../constants/Colors';
 
 const NearbyMerchantScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
   const [activeTab, setActiveTab] =
     useState('All Location');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const tabs = [
     'All Location',
@@ -28,6 +32,7 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
       name: 'StarBacxz',
       address: 'Alaminos, Pang.',
       reward: 18,
+      category: 'Breakfast',
       drinks: ['🥤', '🧋'],
     },
     {
@@ -35,6 +40,7 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
       name: 'OwlEnergy',
       address: 'Dagupan, Pang.',
       reward: 12,
+      category: 'Lunch',
       drinks: ['🥫', '🥤'],
     },
     {
@@ -42,9 +48,30 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
       name: 'NiceeCire',
       address: 'Dagupan, Pang.',
       reward: 12,
+      category: 'Dinner',
       drinks: ['☕', '🍵'],
     },
+    {
+      id: 4,
+      name: 'Morning Brew',
+      address: 'San Carlos, Pang.',
+      reward: 15,
+      category: 'Breakfast',
+      drinks: ['☕', '🥐'],
+    },
+    {
+      id: 5,
+      name: 'Sunset Diner',
+      address: 'Urdaneta, Pang.',
+      reward: 20,
+      category: 'Dinner',
+      drinks: ['🍷', '🍽️'],
+    },
   ];
+
+  const filteredMerchants = activeTab === 'All Location'
+    ? merchants
+    : merchants.filter(merchant => merchant.category === activeTab);
 
   return (
     <View style={styles.container}>
@@ -67,8 +94,12 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.icons}>
-          <Text style={styles.icon}>🛒</Text>
-          <Text style={styles.icon}>👩</Text>
+          <TouchableOpacity onPress={() => nav.navigate('Favorite')}>
+            <Text style={styles.icon}>🛒</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>👩</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -78,6 +109,8 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
           placeholder="Find for food or restaurant..."
           placeholderTextColor="#999"
           style={styles.searchInput}
+          value={searchQuery}
+          onChangeText={setSearchQuery}
         />
         <Text style={styles.searchIcon}>🔍</Text>
       </View>
@@ -110,7 +143,7 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
       <ScrollView
         showsVerticalScrollIndicator={false}
       >
-        {merchants.map(item => (
+        {filteredMerchants.map(item => (
           <TouchableOpacity
             key={item.id}
             style={styles.card}
@@ -162,13 +195,16 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
                 ),
               )}
 
-              <View style={styles.moreBox}>
+              <TouchableOpacity
+                style={styles.moreBox}
+                onPress={() => nav.navigate('ProductDetails')}
+              >
                 <Text
                   style={styles.moreText}
                 >
                   See more
                 </Text>
-              </View>
+              </TouchableOpacity>
             </View>
           </TouchableOpacity>
         ))}
@@ -180,20 +216,22 @@ const NearbyMerchantScreen = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeNav}
-          onPress={() =>
-            navigation.navigate(
-              'Category',
-            )
-          }
+          onPress={() => nav.navigate('Home')}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.nav}>🛍️</Text>
-        <Text style={styles.nav}>💬</Text>
-        <Text style={styles.nav}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order')}>
+          <Text style={styles.nav}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About')}>
+          <Text style={styles.nav}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+          <Text style={styles.nav}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

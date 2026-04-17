@@ -8,11 +8,14 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const FavoriteScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
   const [tab, setTab] = useState('All Location');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const tabs = [
     'All Location',
@@ -26,33 +29,42 @@ const FavoriteScreen = ({ navigation }: any) => {
       id: 1,
       name: 'Wintermelon Milk Tea',
       price: '3.50',
+      category: 'Breakfast',
       liked: false,
     },
     {
       id: 2,
-      name: 'Wintermelon Milk Tea',
+      name: 'Classic Coffee',
       price: '3.50',
+      category: 'Breakfast',
       liked: true,
     },
     {
       id: 3,
-      name: 'Wintermelon Milk Tea',
+      name: 'Lunch Combo',
       price: '3.50',
+      category: 'Lunch',
       liked: true,
     },
     {
       id: 4,
-      name: 'Wintermelon Milk Tea',
+      name: 'Dinner Plate',
       price: '3.50',
+      category: 'Dinner',
       liked: true,
     },
     {
       id: 5,
       name: 'Wintermelon Milk Tea',
       price: '3.50',
+      category: 'All Location',
       liked: true,
     },
   ];
+
+  const filteredItems = tab === 'All Location'
+    ? items
+    : items.filter(item => item.category === tab);
 
   return (
     <View style={styles.container}>
@@ -75,8 +87,12 @@ const FavoriteScreen = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.icons}>
-          <Text style={styles.icon}>🛒</Text>
-          <Text style={styles.icon}>👩</Text>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>🛒</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>👩</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -86,6 +102,8 @@ const FavoriteScreen = ({ navigation }: any) => {
           placeholder="Find for food or restaurant..."
           placeholderTextColor="#999"
           style={styles.searchInput}
+          value={searchQuery}
+          onChangeText={setSearchQuery}
         />
         <Text style={styles.searchIcon}>🔍</Text>
       </View>
@@ -118,7 +136,7 @@ const FavoriteScreen = ({ navigation }: any) => {
       <ScrollView
         showsVerticalScrollIndicator={false}
       >
-        {items.map(item => (
+        {filteredItems.map(item => (
           <View
             key={item.id}
             style={styles.card}
@@ -165,20 +183,22 @@ const FavoriteScreen = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeTabBtn}
-          onPress={() =>
-            navigation.navigate(
-              'OrderHistory',
-            )
-          }
+          onPress={() => nav.navigate('Home')}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.nav}>🛍️</Text>
-        <Text style={styles.nav}>💬</Text>
-        <Text style={styles.nav}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order')}>
+          <Text style={styles.nav}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About')}>
+          <Text style={styles.nav}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+          <Text style={styles.nav}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,14 @@ import {
   TextInput,
   StatusBar,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const HomeScreen = ({ navigation }: any) => {
+  const nav = useNavigation();
+  const [searchQuery, setSearchQuery] = useState('');
+
   const products = [
     { id: 1, name: 'Kiwi Shake II', price: '98.00', emoji: '🥝' },
     { id: 2, name: 'Blueberry Maze', price: '98.00', emoji: '🫐' },
@@ -41,8 +45,12 @@ const HomeScreen = ({ navigation }: any) => {
           </Text>
 
           <View style={styles.icons}>
-            <Text style={styles.icon}>🛒</Text>
-            <Text style={styles.icon}>👩</Text>
+            <TouchableOpacity onPress={() => nav.navigate('Favorite' as any)}>
+              <Text style={styles.icon}>🛒</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => nav.navigate('Profile' as any)}>
+              <Text style={styles.icon}>👩</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -52,9 +60,14 @@ const HomeScreen = ({ navigation }: any) => {
             placeholder="Find for food or restaurant..."
             placeholderTextColor="#999"
             style={styles.searchInput}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
           />
 
-          <TouchableOpacity style={styles.filterBtn}>
+          <TouchableOpacity
+            style={styles.filterBtn}
+            onPress={() => nav.navigate('Profile' as any)}
+          >
             <Text>⚙️</Text>
           </TouchableOpacity>
         </View>
@@ -83,6 +96,7 @@ const HomeScreen = ({ navigation }: any) => {
             <TouchableOpacity
               key={item.id}
               style={styles.categoryCard}
+              onPress={() => nav.navigate('Category' as any)}
             >
               <Text style={styles.catEmoji}>
                 {item.emoji}
@@ -107,6 +121,7 @@ const HomeScreen = ({ navigation }: any) => {
             <TouchableOpacity
               key={item.id}
               style={styles.productCard}
+              onPress={() => nav.navigate('ProductDetails' as any)}
             >
               <Text style={styles.productEmoji}>
                 {item.emoji}
@@ -122,6 +137,7 @@ const HomeScreen = ({ navigation }: any) => {
 
               <TouchableOpacity
                 style={styles.cartBtn}
+                onPress={() => nav.navigate('Favorite' as any)}
               >
                 <Text style={styles.cartText}>
                   Add to cart
@@ -138,16 +154,22 @@ const HomeScreen = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeTab}
-          onPress={() => navigation.navigate('Home2')}
+          onPress={() => nav.navigate('Home2' as any)}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.tab}>🛍️</Text>
-        <Text style={styles.tab}>💬</Text>
-        <Text style={styles.tab}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order' as any)}>
+          <Text style={styles.tab}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About' as any)}>
+          <Text style={styles.tab}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile' as any)}>
+          <Text style={styles.tab}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

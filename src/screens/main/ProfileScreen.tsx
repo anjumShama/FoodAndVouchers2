@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,16 @@ import {
   TouchableOpacity,
   StatusBar,
   ScrollView,
+  TextInput,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const ProfileScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
+  const [searchQuery, setSearchQuery] = useState('');
+
   const menu = [
     'Order History',
     'Payment Method',
@@ -18,6 +23,32 @@ const ProfileScreen = ({ navigation }: any) => {
     'My Favorite',
     'About Us',
   ];
+
+  const filteredMenu = menu.filter(item =>
+    item.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
+
+  const handleMenuPress = (item: string) => {
+    switch (item) {
+      case 'Order History':
+        nav.navigate('OrderHistory');
+        break;
+      case 'Payment Method':
+        nav.navigate('PaymentMethod');
+        break;
+      case 'My Favorite':
+        nav.navigate('Favorite');
+        break;
+      case 'About Us':
+        nav.navigate('About');
+        break;
+      case 'My Address':
+        nav.navigate('EditProfile');
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -40,8 +71,12 @@ const ProfileScreen = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.icons}>
-          <Text style={styles.icon}>🛒</Text>
-          <Text style={styles.icon}>👩</Text>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>🛒</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>👩</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -112,10 +147,11 @@ const ProfileScreen = ({ navigation }: any) => {
         showsVerticalScrollIndicator={false}
         style={{ flex: 1 }}
       >
-        {menu.map((item, index) => (
+        {filteredMenu.map((item, index) => (
           <TouchableOpacity
             key={index}
             style={styles.menuRow}
+            onPress={() => handleMenuPress(item)}
           >
             <Text style={styles.menuIcon}>
               ☐
@@ -136,6 +172,7 @@ const ProfileScreen = ({ navigation }: any) => {
         {/* Sign Out */}
         <TouchableOpacity
           style={styles.menuRow}
+          onPress={() => nav.navigate('Login')}
         >
           <Text
             style={[
@@ -169,20 +206,22 @@ const ProfileScreen = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeBtn}
-          onPress={() =>
-            navigation.navigate(
-              'EditProfile',
-            )
-          }
+          onPress={() => nav.navigate('Home')}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.nav}>🛍️</Text>
-        <Text style={styles.nav}>💬</Text>
-        <Text style={styles.nav}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order')}>
+          <Text style={styles.nav}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About')}>
+          <Text style={styles.nav}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+          <Text style={styles.nav}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

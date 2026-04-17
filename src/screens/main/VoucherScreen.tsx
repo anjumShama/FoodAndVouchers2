@@ -2,15 +2,17 @@ import React from 'react';
 import {
   View,
   Text,
- StyleSheet,
+  StyleSheet,
   TouchableOpacity,
   StatusBar,
   ScrollView,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const VoucherScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
   const vouchers = [
     { title: 'Buy 1 Get 2', off: '50% OFF' },
     { title: 'HAPPY 12', off: '60% OFF' },
@@ -41,8 +43,12 @@ const VoucherScreen = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.icons}>
-          <Text style={styles.icon}>🛒</Text>
-          <Text style={styles.icon}>👩</Text>
+          <TouchableOpacity onPress={() => nav.navigate('Favorite')}>
+            <Text style={styles.icon}>🛒</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>👩</Text>
+          </TouchableOpacity>
         </View>
       </View>
 

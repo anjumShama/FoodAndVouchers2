@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,14 @@ import {
   TextInput,
   StatusBar,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const CategoryScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
+  const [searchQuery, setSearchQuery] = useState('');
+
   const categories = [
     { id: 1, title: 'Fruit', emoji: '🍓' },
     { id: 2, title: 'Burger', emoji: '🍔' },
@@ -82,8 +86,12 @@ const CategoryScreen = ({ navigation }: any) => {
         </Text>
 
         <View style={styles.icons}>
-          <Text style={styles.icon}>🛒</Text>
-          <Text style={styles.icon}>👩</Text>
+          <TouchableOpacity onPress={() => nav.navigate('Favorite')}>
+            <Text style={styles.icon}>🛒</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+            <Text style={styles.icon}>👩</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -111,6 +119,8 @@ const CategoryScreen = ({ navigation }: any) => {
           placeholder="Find for food or restaurant..."
           placeholderTextColor="#999"
           style={styles.searchInput}
+          value={searchQuery}
+          onChangeText={setSearchQuery}
         />
 
         <Text style={styles.searchIcon}>🔍</Text>
@@ -135,6 +145,7 @@ const CategoryScreen = ({ navigation }: any) => {
             <TouchableOpacity
               key={item.id}
               style={styles.productCard}
+              onPress={() => nav.navigate('ProductDetails')}
             >
               <Text style={styles.productEmoji}>
                 {item.emoji}
@@ -166,6 +177,7 @@ const CategoryScreen = ({ navigation }: any) => {
           <TouchableOpacity
             key={item.id}
             style={styles.popularCard}
+            onPress={() => nav.navigate('ProductDetails')}
           >
             <Text style={styles.popularEmoji}>
               {item.emoji}
@@ -194,20 +206,22 @@ const CategoryScreen = ({ navigation }: any) => {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.activeTab}
-          onPress={() =>
-            navigation.navigate(
-              'ProductDetails',
-            )
-          }
+          onPress={() => nav.navigate('Home')}
         >
           <Text style={styles.activeText}>
             🏠 Home
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.tab}>🛍️</Text>
-        <Text style={styles.tab}>💬</Text>
-        <Text style={styles.tab}>👤</Text>
+        <TouchableOpacity onPress={() => nav.navigate('Order')}>
+          <Text style={styles.tab}>🛍️</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('About')}>
+          <Text style={styles.tab}>💬</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+          <Text style={styles.tab}>👤</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

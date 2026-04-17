@@ -5,11 +5,15 @@ import {
   StyleSheet,
   TouchableOpacity,
   StatusBar,
+  ImageBackground,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import Colors from '../../constants/Colors';
 
 const TrackOrderScreen = ({ navigation }: any) => {
+  const nav = useNavigation<any>();
+
   return (
     <View style={styles.container}>
       <StatusBar
@@ -17,22 +21,12 @@ const TrackOrderScreen = ({ navigation }: any) => {
         barStyle="dark-content"
       />
 
-      {/* Fake Map Background */}
-      <View style={styles.map}>
-        <View style={styles.road1} />
-        <View style={styles.road2} />
-        <View style={styles.road3} />
-        <View style={styles.road4} />
-
-        {/* Route */}
-        <View style={styles.routeLine} />
-        <View style={styles.dot1} />
-        <View style={styles.dot2} />
-        <View style={styles.dot3} />
-
-        {/* Main Pin */}
-        <View style={styles.mainPin} />
-
+      {/* Real Map Background */}
+      <ImageBackground
+        source={require('../../assets/images/map.png')}
+        style={styles.map}
+        resizeMode="cover"
+      >
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity
@@ -47,11 +41,15 @@ const TrackOrderScreen = ({ navigation }: any) => {
           </Text>
 
           <View style={styles.icons}>
-            <Text style={styles.icon}>🛒</Text>
-            <Text style={styles.icon}>👩</Text>
+            <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+              <Text style={styles.icon}>🛒</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => nav.navigate('Profile')}>
+              <Text style={styles.icon}>👩</Text>
+            </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </ImageBackground>
 
       {/* Bottom Card */}
       <View style={styles.bottomCard}>
@@ -128,6 +126,7 @@ const TrackOrderScreen = ({ navigation }: any) => {
           <View style={styles.actionBtns}>
             <TouchableOpacity
               style={styles.circleBtn}
+              onPress={() => nav.navigate('About')}
             >
               <Text>💬</Text>
             </TouchableOpacity>
@@ -159,101 +158,7 @@ const styles = StyleSheet.create({
 
   map: {
     flex: 1,
-    backgroundColor: '#ECECEC',
-  },
-
-  road1: {
-    position: 'absolute',
-    top: 100,
-    left: -30,
-    width: 420,
-    height: 2,
-    backgroundColor: '#D6D6D6',
-    transform: [
-      { rotate: '5deg' },
-    ],
-  },
-
-  road2: {
-    position: 'absolute',
-    top: 200,
-    left: -20,
-    width: 420,
-    height: 2,
-    backgroundColor: '#D6D6D6',
-    transform: [
-      { rotate: '-18deg' },
-    ],
-  },
-
-  road3: {
-    position: 'absolute',
-    top: 50,
-    left: 100,
-    width: 2,
-    height: 300,
-    backgroundColor: '#D6D6D6',
-  },
-
-  road4: {
-    position: 'absolute',
-    top: 0,
-    left: 260,
-    width: 2,
-    height: 320,
-    backgroundColor: '#D6D6D6',
-  },
-
-  routeLine: {
-    position: 'absolute',
-    top: 145,
-    left: 105,
-    width: 95,
-    height: 2,
-    backgroundColor: '#F4A21A',
-    transform: [
-      { rotate: '-28deg' },
-    ],
-  },
-
-  dot1: {
-    position: 'absolute',
-    top: 177,
-    left: 62,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#F4A21A',
-  },
-
-  dot2: {
-    position: 'absolute',
-    top: 150,
-    left: 125,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#F4A21A',
-  },
-
-  dot3: {
-    position: 'absolute',
-    top: 120,
-    left: 170,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#F4A21A',
-  },
-
-  mainPin: {
-    position: 'absolute',
-    top: 90,
-    left: 160,
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: '#F4A21A',
+    justifyContent: 'flex-start',
   },
 
   header: {
@@ -337,7 +242,8 @@ const styles = StyleSheet.create({
 
   courierRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent:
+      'space-between',
     alignItems: 'center',
   },
 
