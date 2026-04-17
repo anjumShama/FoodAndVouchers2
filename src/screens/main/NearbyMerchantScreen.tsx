@@ -1,0 +1,386 @@
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  TextInput,
+  StatusBar,
+} from 'react-native';
+
+import Colors from '../../constants/Colors';
+
+const NearbyMerchantScreen = ({ navigation }: any) => {
+  const [activeTab, setActiveTab] =
+    useState('All Location');
+
+  const tabs = [
+    'All Location',
+    'Breakfast',
+    'Lunch',
+    'Dinner',
+  ];
+
+  const merchants = [
+    {
+      id: 1,
+      name: 'StarBacxz',
+      address: 'Alaminos, Pang.',
+      reward: 18,
+      drinks: ['🥤', '🧋'],
+    },
+    {
+      id: 2,
+      name: 'OwlEnergy',
+      address: 'Dagupan, Pang.',
+      reward: 12,
+      drinks: ['🥫', '🥤'],
+    },
+    {
+      id: 3,
+      name: 'NiceeCire',
+      address: 'Dagupan, Pang.',
+      reward: 12,
+      drinks: ['☕', '🍵'],
+    },
+  ];
+
+  return (
+    <View style={styles.container}>
+      <StatusBar
+        backgroundColor={Colors.secondary}
+        barStyle="dark-content"
+      />
+
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backBtn}
+          onPress={() => navigation.goBack()}
+        >
+          <Text>{'‹'}</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.headerTitle}>
+          Near by Merchant
+        </Text>
+
+        <View style={styles.icons}>
+          <Text style={styles.icon}>🛒</Text>
+          <Text style={styles.icon}>👩</Text>
+        </View>
+      </View>
+
+      {/* Search */}
+      <View style={styles.searchWrap}>
+        <TextInput
+          placeholder="Find for food or restaurant..."
+          placeholderTextColor="#999"
+          style={styles.searchInput}
+        />
+        <Text style={styles.searchIcon}>🔍</Text>
+      </View>
+
+      {/* Tabs */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.tabsRow}
+      >
+        {tabs.map(item => (
+          <TouchableOpacity
+            key={item}
+            onPress={() => setActiveTab(item)}
+          >
+            <Text
+              style={[
+                styles.tabText,
+                activeTab === item &&
+                  styles.activeTabText,
+              ]}
+            >
+              {item}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+      {/* Merchant Cards */}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+      >
+        {merchants.map(item => (
+          <TouchableOpacity
+            key={item.id}
+            style={styles.card}
+          >
+            {/* Top Row */}
+            <View style={styles.topRow}>
+              <Text style={styles.logo}>🏪</Text>
+
+              <View style={{ flex: 1 }}>
+                <Text style={styles.name}>
+                  {item.name}
+                </Text>
+
+                <Text style={styles.address}>
+                  {item.address}
+                </Text>
+              </View>
+
+              <View style={styles.rewardBox}>
+                <Text style={styles.reward}>
+                  {item.reward}
+                </Text>
+                <Text style={styles.rewardLabel}>
+                  Rewards
+                </Text>
+              </View>
+
+              <View style={styles.coin}>
+                <Text>🪙</Text>
+              </View>
+            </View>
+
+            {/* Preview */}
+            <View style={styles.previewRow}>
+              {item.drinks.map(
+                (drink, index) => (
+                  <View
+                    key={index}
+                    style={styles.previewBox}
+                  >
+                    <Text
+                      style={
+                        styles.previewDrink
+                      }
+                    >
+                      {drink}
+                    </Text>
+                  </View>
+                ),
+              )}
+
+              <View style={styles.moreBox}>
+                <Text
+                  style={styles.moreText}
+                >
+                  See more
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+        ))}
+
+        <View style={{ height: 90 }} />
+      </ScrollView>
+
+      {/* Bottom Navigation */}
+      <View style={styles.bottomNav}>
+        <TouchableOpacity
+          style={styles.activeNav}
+          onPress={() =>
+            navigation.navigate(
+              'Category',
+            )
+          }
+        >
+          <Text style={styles.activeText}>
+            🏠 Home
+          </Text>
+        </TouchableOpacity>
+
+        <Text style={styles.nav}>🛍️</Text>
+        <Text style={styles.nav}>💬</Text>
+        <Text style={styles.nav}>👤</Text>
+      </View>
+    </View>
+  );
+};
+
+export default NearbyMerchantScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F5F5',
+  },
+
+  header: {
+    backgroundColor: Colors.secondary,
+    padding: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  backBtn: {
+    width: 35,
+    height: 35,
+    backgroundColor: '#FFF',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  headerTitle: {
+    marginLeft: 12,
+    fontWeight: '700',
+    flex: 1,
+  },
+
+  icons: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+
+  icon: {
+    fontSize: 22,
+  },
+
+  searchWrap: {
+    margin: 15,
+    backgroundColor: '#FFF',
+    borderRadius: 14,
+    height: 48,
+    justifyContent: 'center',
+    paddingHorizontal: 15,
+  },
+
+  searchInput: {
+    fontSize: 14,
+  },
+
+  searchIcon: {
+    position: 'absolute',
+    right: 15,
+  },
+
+  tabsRow: {
+    paddingHorizontal: 15,
+    marginBottom: 10,
+  },
+
+  tabText: {
+    marginRight: 22,
+    color: '#777',
+    fontWeight: '500',
+  },
+
+  activeTabText: {
+    color: Colors.secondary,
+    fontWeight: '700',
+  },
+
+  card: {
+    backgroundColor: '#FFF',
+    marginHorizontal: 15,
+    marginBottom: 15,
+    borderRadius: 18,
+    padding: 14,
+  },
+
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  logo: {
+    fontSize: 34,
+    marginRight: 10,
+  },
+
+  name: {
+    fontWeight: '700',
+    fontSize: 16,
+  },
+
+  address: {
+    color: '#888',
+    fontSize: 12,
+  },
+
+  rewardBox: {
+    alignItems: 'center',
+    marginRight: 8,
+  },
+
+  reward: {
+    fontWeight: '700',
+    fontSize: 18,
+  },
+
+  rewardLabel: {
+    color: '#777',
+    fontSize: 11,
+  },
+
+  coin: {
+    width: 34,
+    height: 34,
+    backgroundColor: Colors.secondary,
+    borderRadius: 17,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  previewRow: {
+    flexDirection: 'row',
+    marginTop: 15,
+  },
+
+  previewBox: {
+    width: 78,
+    height: 78,
+    backgroundColor: '#F4F4F4',
+    borderRadius: 12,
+    marginRight: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  previewDrink: {
+    fontSize: 28,
+  },
+
+  moreBox: {
+    flex: 1,
+    backgroundColor: '#1E1E1E',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  moreText: {
+    color: '#FFF',
+    fontWeight: '600',
+  },
+
+  bottomNav: {
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    height: 72,
+    backgroundColor: '#FFF',
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+  },
+
+  activeNav: {
+    backgroundColor: Colors.secondary,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 18,
+  },
+
+  activeText: {
+    fontWeight: '700',
+  },
+
+  nav: {
+    fontSize: 22,
+  },
+});
